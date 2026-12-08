@@ -193,6 +193,13 @@
                     >
                         Candles
                     </button>
+                    <button
+                        class="btn btn-outline-dark"
+                        id="crochetTab"
+                        onclick="showProducts('crochet')"
+                    >
+                        Crochet
+                    </button>
                 </div>
 
                 <div
@@ -791,12 +798,93 @@
                 },
             ];
 
+            const crochetItems = [
+                {
+                    name: "Petal Edge Coaster",
+                    code: "CR001",
+                    price: 140,
+                    thumbnail: "src/assets/crochet/CR001/01_th.webp",
+                    colors: [
+                        { name: "Rose Pink", value: "#EE5C6E" },
+                        {
+                            name: "Ocean Blue",
+                            value: "#21A1E4",
+                            thumbnail: "src/assets/crochet/CR001/02_th.webp",
+                        },
+                        {
+                            name: "Lavender Purple",
+                            value: "#8D53CF",
+                            thumbnail: "src/assets/crochet/CR001/03_th.webp",
+                        },
+                        {
+                            name: "Magenta",
+                            value: "#791064",
+                            thumbnail: "src/assets/crochet/CR001/04_th.webp",
+                        },
+                    ],
+                },
+                {
+                    name: "Petal Edge Coaster",
+                    code: "CR002",
+                    price: 150,
+                    thumbnail: "src/assets/crochet/CR002/01_th.webp",
+                    colors: [
+                        { name: "Mint Green", value: "#A1FC80" },
+                        {
+                            name: "Teal Blue",
+                            value: "#59DCCA",
+                            thumbnail: "src/assets/crochet/CR002/02_th.webp",
+                        },
+                        {
+                            name: "Magneta",
+                            value: "#791064",
+                            thumbnail: "src/assets/crochet/CR002/03_th.webp",
+                        },
+                    ],
+                },
+                {
+                    name: "Petal Edge Coaster",
+                    code: "CR003",
+                    price: 140,
+                    thumbnail: "src/assets/crochet/CR003/01_th.webp",
+                    colors: [
+                        { name: "Ocean Blue", value: "#21A1E4" },
+                        {
+                            name: "Magneta",
+                            value: "#791064",
+                            thumbnail: "src/assets/crochet/CR003/02_th.webp",
+                        },
+                        {
+                            name: "Lavender Purple",
+                            value: "#8D53CF",
+                            thumbnail: "src/assets/crochet/CR003/03_th.webp",
+                        },
+                        {
+                            name: "Red",
+                            value: "#B70617",
+                            thumbnail: "src/assets/crochet/CR003/04_th.webp",
+                        },
+                        {
+                            name: "Rose Pink",
+                            value: "#EE5C6E",
+                            thumbnail: "src/assets/crochet/CR003/05_th.webp",
+                        },
+                    ],
+                },
+            ];
+
             const productContainer =
                 document.getElementById("productContainer");
 
             function showProducts(category) {
                 const items =
-                    category === "earrings" ? earRingItems : candleItems;
+                    category === "earrings"
+                        ? earRingItems
+                        : category === "candles"
+                          ? candleItems
+                          : category === "crochet"
+                            ? crochetItems
+                            : [];
 
                 productContainer.innerHTML = "";
 
@@ -872,6 +960,11 @@
 
                 document.getElementById("candlesTab").className =
                     category === "candles"
+                        ? "btn btn-dark"
+                        : "btn btn-outline-dark";
+
+                document.getElementById("crochetTab").className =
+                    category === "crochet"
                         ? "btn btn-dark"
                         : "btn btn-outline-dark";
             }
